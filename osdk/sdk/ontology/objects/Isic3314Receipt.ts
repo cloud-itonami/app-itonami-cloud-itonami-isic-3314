@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairWorkOrder } from './RepairWorkOrder.js';
-import type { SafetyInspection } from './SafetyInspection.js';
+import type { Isic3314SchemeEntry } from './Isic3314SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentIntake {
+export namespace Isic3314Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'equipmentType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'initialCondition'
-    | 'intakeId'
-    | 'manufacturer'
-    | 'modelNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voltageRating';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly inspectionRecords: SafetyInspection.ObjectSet;
-    readonly workOrders: $SingleLinkAccessor<RepairWorkOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3314SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,18 +58,6 @@ export namespace EquipmentIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EquipmentType'
-     */
-    readonly equipmentType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,27 +70,39 @@ export namespace EquipmentIntake {
     /**
      *   property status: active
      *
-     *   display name: 'InitialCondition'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly initialCondition: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Manufacturer'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly manufacturer: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModelNumber'
+     *   display name: 'RootCid'
      */
-    readonly modelNumber: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace EquipmentIntake {
     /**
      *   property status: active
      *
-     *   display name: 'VoltageRating'
+     *   display name: 'VerifiedAt'
      */
-    readonly voltageRating: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentIntake, EquipmentIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3314Receipt, Isic3314Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentIntake.Props = keyof EquipmentIntake.Props,
-  > = $Osdk.Instance<EquipmentIntake, OPTIONS, K>;
+    K extends keyof Isic3314Receipt.Props = keyof Isic3314Receipt.Props,
+  > = $Osdk.Instance<Isic3314Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentIntake.Props = keyof EquipmentIntake.Props,
+    K extends keyof Isic3314Receipt.Props = keyof Isic3314Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentIntake extends $ObjectTypeDefinition {
+export interface Isic3314Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3314Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentIntake.ObjectSet;
-    props: EquipmentIntake.Props;
-    linksType: EquipmentIntake.Links;
-    strictProps: EquipmentIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EquipmentIntake';
-    description: 'Record of electrical equipment received at the repair shop including type, condition, and customer information.';
-    displayName: 'Equipment Intake Record';
+    objectSet: Isic3314Receipt.ObjectSet;
+    props: Isic3314Receipt.Props;
+    linksType: Isic3314Receipt.Links;
+    strictProps: Isic3314Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3314Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3314.';
+    displayName: 'ISIC-3314 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface EquipmentIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectionRecords: $ObjectMetadata.Link<SafetyInspection, true>;
-      workOrders: $ObjectMetadata.Link<RepairWorkOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3314SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,18 +193,6 @@ export interface EquipmentIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EquipmentType'
-       */
-      equipmentType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,27 +205,39 @@ export interface EquipmentIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InitialCondition'
+       *   display name: 'OntologyVerificationState'
        */
-      initialCondition: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'ReceiptId'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Manufacturer'
+       *   display name: 'RepositoryAnchorId'
        */
-      manufacturer: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModelNumber'
+       *   display name: 'RootCid'
        */
-      modelNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface EquipmentIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoltageRating'
+       *   display name: 'VerifiedAt'
        */
-      voltageRating: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentIntake';
+    rid: 'ri.Isic3314Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentIntake = {
+export const Isic3314Receipt = {
   type: 'object',
-  apiName: 'EquipmentIntake',
+  apiName: 'Isic3314Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentIntake',
+    rid: 'ri.Isic3314Receipt',
   },
-} satisfies EquipmentIntake & { internalDoNotUseMetadata: { rid: string } } as EquipmentIntake;
+} satisfies Isic3314Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3314Receipt;

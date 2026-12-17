@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EquipmentIntake } from './EquipmentIntake.js';
-import type { RepairAdvisorProposal } from './RepairAdvisorProposal.js';
+import type { Isic3314ConceptNode } from './Isic3314ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyInspection {
+export namespace Isic3314CrosswalkEdge {
   export type PropertyKeys =
-    | 'arcFlashRisk'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardsIdentified'
-    | 'inspectionDate'
-    | 'inspectionId'
-    | 'inspectionType'
-    | 'residualVoltagePresent'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly intakeRecord: $SingleLinkAccessor<EquipmentIntake>;
-    readonly relatedProposals: RepairAdvisorProposal.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3314ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArcFlashRisk'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly arcFlashRisk: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace SafetyInspection {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace SafetyInspection {
     /**
      *   property status: active
      *
-     *   display name: 'HazardsIdentified'
+     *   display name: 'MappingRelation'
      */
-    readonly hazardsIdentified: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly inspectionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly inspectionType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResidualVoltagePresent'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly residualVoltagePresent: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace SafetyInspection {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyInspection, SafetyInspection.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3314CrosswalkEdge, Isic3314CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyInspection.Props = keyof SafetyInspection.Props,
-  > = $Osdk.Instance<SafetyInspection, OPTIONS, K>;
+    K extends keyof Isic3314CrosswalkEdge.Props = keyof Isic3314CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3314CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyInspection.Props = keyof SafetyInspection.Props,
+    K extends keyof Isic3314CrosswalkEdge.Props = keyof Isic3314CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyInspection extends $ObjectTypeDefinition {
+export interface Isic3314CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyInspection';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3314CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyInspection.ObjectSet;
-    props: SafetyInspection.Props;
-    linksType: SafetyInspection.Links;
-    strictProps: SafetyInspection.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SafetyInspection';
-    description: 'Safety inspection record for electrical equipment covering arc-flash hazards, stored voltage, and compliance checks.';
-    displayName: 'Safety Inspection';
+    objectSet: Isic3314CrosswalkEdge.ObjectSet;
+    props: Isic3314CrosswalkEdge.Props;
+    linksType: Isic3314CrosswalkEdge.Links;
+    strictProps: Isic3314CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3314CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3314 concepts to external registries.';
+    displayName: 'ISIC-3314 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface SafetyInspection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecord: $ObjectMetadata.Link<EquipmentIntake, false>;
-      relatedProposals: $ObjectMetadata.Link<RepairAdvisorProposal, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3314ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArcFlashRisk'
+       *   display name: 'CanonicalTargetId'
        */
-      arcFlashRisk: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface SafetyInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface SafetyInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardsIdentified'
+       *   display name: 'MappingRelation'
        */
-      hazardsIdentified: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      inspectionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionType'
+       *   display name: 'TargetConceptCode'
        */
-      inspectionType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResidualVoltagePresent'
+       *   display name: 'TargetSchemeCode'
        */
-      residualVoltagePresent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface SafetyInspection extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyInspection';
+    rid: 'ri.Isic3314CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyInspection = {
+export const Isic3314CrosswalkEdge = {
   type: 'object',
-  apiName: 'SafetyInspection',
+  apiName: 'Isic3314CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyInspection',
+    rid: 'ri.Isic3314CrosswalkEdge',
   },
-} satisfies SafetyInspection & { internalDoNotUseMetadata: { rid: string } } as SafetyInspection;
+} satisfies Isic3314CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3314CrosswalkEdge;
